@@ -44,3 +44,48 @@ export interface Category {
   parentId?: string; // Ordner-Hierarchie (Plan-/QS-Ablage)
   projectId?: string; // leer = globaler Standardwert
 }
+
+export type PlanLevel = 'Übersicht' | 'Bauwerk' | 'Bauteil' | 'Detail';
+
+export interface Plan {
+  id: string;
+  projectId: string;
+  title: string;
+  number: string;
+  level: PlanLevel;
+  planType: string;
+  status: string; // Entwurf, Vorabzug, Freigegeben, Archiviert
+  date: string;
+  categoryId: string;
+  structureIds: string[];
+  partIds: string[];
+  activeRevisionId: string;
+  kind: 'pdf' | 'image';
+}
+
+export interface PlanRevision {
+  id: string;
+  planId: string;
+  label: string;
+  date: string;
+  name: string;
+  mime: string;
+  blob: Blob;
+  createdAt: number;
+}
+
+export interface Pt { x: number; y: number }
+
+/** Koordinaten in Planeinheiten (PDF-Punkte bzw. Bildpixel), unabhaengig von Zoom. */
+export interface Marker {
+  id: string;
+  projectId: string;
+  planId: string;
+  page: number;
+  shape: 'pin' | 'polygon';
+  targetType: 'structure' | 'part';
+  targetId: string;
+  points: Pt[];
+  color: string;
+  opacity: number;
+}

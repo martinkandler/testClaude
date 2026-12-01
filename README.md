@@ -1,4 +1,4 @@
-# sbau.akte 0.40.8 – Phase 1 (Fundament)
+# sbau.akte 0.40.8 – Phase 2 (Plaene)
 
 Lokal speichernde Baustellenakte. Stand dieses Pakets: Projekte, Bauwerke, Bauteile, Kategorien, Hell/Dunkel/Automatisch.
 
@@ -17,3 +17,8 @@ Browser koennen IndexedDB bei Speicherknappheit loeschen. Eine Sicherung (JSON) 
 
 ## Datenmodell (Dexie v1)
 projects, structures, parts, categories (IDs: UUID). Projekt -> Bauwerk -> Bauteil. Bauwerk loeschen entfernt dessen Bauteile in einer Transaktion. Projekte werden weich geloescht (`deletedAt`).
+
+## Phase 2
+Neue Abhaengigkeit pdfjs-dist 3.11.174 (nach dem Entpacken `npm install`, Lockdatei neu einchecken).
+Plankoordinaten: PDF-Punkte (Scale 1) bzw. Bildpixel. Markierungen liegen pro Plan und Seite in diesen Einheiten, Zoom und Renderaufloesung sind davon unabhaengig.
+Datenmodell v2: plans, planRevisions (Blob je Revision), markers.

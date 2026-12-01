@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
-import { db, uid } from '../db';
+import { db, deletePart, uid } from '../db';
 import type { Category, Part, Project } from '../types';
 import { Confirm, Modal } from './Modal';
 
@@ -69,7 +69,7 @@ export function Parts({ project }: { project: Project }) {
           text={`„${del.name}“ wird endgültig gelöscht. Spätere Zuordnungen von Plänen, Fotos und Nachweisen zu diesem Bauteil entfallen.`}
           confirmLabel="Löschen"
           onClose={() => setDel(null)}
-          onConfirm={() => { void db.parts.delete(del.id); setDel(null); }}
+          onConfirm={() => { void deletePart(del.id); setDel(null); }}
         />
       )}
     </section>

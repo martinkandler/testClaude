@@ -43,3 +43,18 @@ code{padding:.05rem .4rem;border:1px solid var(--line);border-radius:4px;font-si
 .form .wide{grid-column:1/-1}
 .check{display:flex;align-items:center;gap:.4rem}.check input{min-height:auto}
 .error{color:var(--red)}
+.content.wide{max-width:none;padding:.5rem}
+.viewer{display:flex;flex-direction:column;height:calc(100vh - 76px);min-height:420px;background:var(--bg)}
+.viewer:fullscreen{height:100vh}
+.vtools{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.25rem 0}
+.vtools select,.vtools input[type=color]{min-height:36px}
+.vtools input[type=color]{padding:2px;width:44px}
+.vtools .btn{min-height:36px;padding:.25rem .6rem}
+.btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--blue-fg)}
+.vp{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;background:#8a919c;user-select:none;border:1.5px solid var(--line);border-radius:6px}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
+.stage canvas,.stage img{display:block}
+.selpanel{border:1.5px solid var(--blue);border-radius:6px;padding:.4rem .6rem;margin:.25rem 0}
+.scroll{max-height:150px;overflow:auto;border:1.5px solid var(--line);border-radius:6px;padding:.3rem .5rem}
+.scroll label{display:flex;gap:.4rem;align-items:center}.scroll input{min-height:auto}
+.group h3{margin:1rem 0 .2rem}
