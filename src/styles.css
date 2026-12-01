@@ -1,0 +1,45 @@
+:root{--bg:#fff;--fg:#111;--mut:#5b6472;--line:#9aa3b0;--panel:#f3f4f6;--blue:#1d4ed8;--blue-fg:#fff;--red:#b91c1c;color-scheme:light}
+:root[data-theme=dark]{--bg:#0d1117;--fg:#f0f3f6;--mut:#9aa4b2;--line:#4b5563;--panel:#161b22;--blue:#3b82f6;--blue-fg:#fff;--red:#f87171;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#0d1117;--fg:#f0f3f6;--mut:#9aa4b2;--line:#4b5563;--panel:#161b22;--blue:#3b82f6;--blue-fg:#fff;--red:#f87171;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{line-height:1.2;margin:.6em 0 .4em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.4rem .9rem;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--blue-fg)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.icon{padding:.4rem;min-width:40px;justify-content:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:.45rem .6rem;min-height:40px;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.row.end{justify-content:flex-end}.row.between{justify-content:space-between}
+.home{max-width:960px;margin:0 auto;padding:1.5rem 1rem}
+.brand{display:flex;gap:1rem;align-items:center;color:var(--blue)}
+.brand h1{font-size:2.4rem;margin:0;color:var(--fg)}.brand p{margin:0;color:var(--mut)}
+.search{display:flex;align-items:center;gap:.4rem;flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:6px;padding:0 .6rem}
+.search input{border:0;flex:1;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.75rem;margin:1rem 0}
+.card{display:flex;flex-direction:column;gap:.2rem;text-align:left;padding:1rem;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;cursor:pointer}
+.card span,.card small,.empty,small{color:var(--mut)}
+.info{border-left:4px solid var(--blue);padding:.2rem 1rem;margin-top:2rem}
+.shell{min-height:100vh}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem .75rem;padding-top:max(.5rem,env(safe-area-inset-top));background:var(--panel);border-bottom:1.5px solid var(--line)}
+.bar .title{flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ver{color:var(--mut);font-size:.85rem}
+.content{max-width:960px;margin:0 auto;padding:1rem}
+.list{list-style:none;margin:.5rem 0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.6rem .2rem;border-bottom:1px solid var(--line)}
+.list small{display:block}.list p{margin:.2rem 0}
+code{padding:.05rem .4rem;border:1px solid var(--line);border-radius:4px;font-size:.85em}
+.stats{display:flex;gap:1rem;margin:.5rem 0}
+.stats div{border:1.5px solid var(--line);border-radius:8px;padding:.6rem 1.2rem;display:flex;flex-direction:column}
+.stats b{font-size:1.8rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem}
+.facts dt{color:var(--mut);font-size:.85rem}.facts dd{margin:0}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:1rem;z-index:20}
+.modal{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:1rem 1.25rem;width:min(640px,100%);max-height:92vh;overflow:auto}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem}
+.form label{display:flex;flex-direction:column;gap:.2rem}.form label>span{font-size:.85rem;color:var(--mut)}
+.form .wide{grid-column:1/-1}
+.check{display:flex;align-items:center;gap:.4rem}.check input{min-height:auto}
+.error{color:var(--red)}
